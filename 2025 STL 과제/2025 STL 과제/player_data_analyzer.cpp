@@ -10,11 +10,11 @@
 
 class Player {
 private:
-	std::string name;			// ÀÌ¸§, ±æÀÌ[3, 15], ['a', 'z']·Î¸¸ ±¸¼º
-	int score;					// Á¡¼ö
-	size_t id;					// ¾ÆÀÌµğ, °ãÄ¡´Â ¾ÆÀÌµğ ÀÖÀ» ¼ö ÀÖÀ½
-	size_t num;					// free store¿¡ È®º¸ÇÑ ¹ÙÀÌÆ® ¼ö
-	std::unique_ptr<char[]> p;	// free store¿¡ È®º¸ÇÑ ¸Ş¸ğ¸®
+	std::string name;			// ì´ë¦„, ê¸¸ì´[3, 15], ['a', 'z']ë¡œë§Œ êµ¬ì„±
+	int score;					// ì ìˆ˜
+	size_t id;					// ì•„ì´ë””, ê²¹ì¹˜ëŠ” ì•„ì´ë”” ìˆì„ ìˆ˜ ìˆìŒ
+	size_t num;					// free storeì— í™•ë³´í•œ ë°”ì´íŠ¸ ìˆ˜
+	std::unique_ptr<char[]> p;	// free storeì— í™•ë³´í•œ ë©”ëª¨ë¦¬
 
 public:
 	std::string getName() const {
@@ -38,11 +38,11 @@ public:
 	}
 
 	void show() const {
-		std::cout << "ÀÌ¸§: " << name
-			<< ", ¾ÆÀÌµğ: " << id
-			<< ", Á¡¼ö: " << score
-			<< ", ÀÚ¿ø¼ö: " << num
-			<< "\nÀúÀåµÈ ±ÛÀÚ: " << p.get() << "\n" << std::endl;
+		std::cout << "ì´ë¦„: " << name
+			<< ", ì•„ì´ë””: " << id
+			<< ", ì ìˆ˜: " << score
+			<< ", ìì›ìˆ˜: " << num
+			<< "\nì €ì¥ëœ ê¸€ì: " << p.get() << "\n" << std::endl;
 
 	}
 
@@ -54,7 +54,7 @@ public:
 	}
 
 	bool operator<(const Player& other) const {
-		return this->score < other.score;  // Á¡¼ö ±âÁØÀ¸·Î ºñ±³
+		return this->score < other.score;  // ì ìˆ˜ ê¸°ì¤€ìœ¼ë¡œ ë¹„êµ
 	}
 };
 
@@ -65,46 +65,46 @@ std::array<const Player*, 250'0000> sortedByScore;
 
 int main()
 {
-	// ÆÄÀÏ ÀĞ±â
+	// íŒŒì¼ ì½ê¸°
 	std::ifstream in{ "player_data.bin", std::ios::binary };
 	if (not in) {
-		std::cout << "ÆÄÀÏ ÀĞ±â ½ÇÆĞ" << std::endl;
+		std::cout << "íŒŒì¼ ì½ê¸° ì‹¤íŒ¨" << std::endl;
 		return 20250410;
 	}
 
-	/*1. ÆÄÀÏ¿¡ ÀúÀåÇÑ ¸ğµç Player Á¤º¸¸¦ ÀĞ¾î ÄÁÅ×ÀÌ³Ê¿¡ ÀúÀåÇÏ¶ó.
-		Á¦ÀÏ ¸¶Áö¸· PlayerÀÇ Á¤º¸¸¦ ´ÙÀ½°ú °°Àº Çü½ÄÀ¸·Î È­¸é¿¡ Ãâ·ÂÇÏ¶ó.*/
+	/*1. íŒŒì¼ì— ì €ì¥í•œ ëª¨ë“  Player ì •ë³´ë¥¼ ì½ì–´ ì»¨í…Œì´ë„ˆì— ì €ì¥í•˜ë¼.
+		ì œì¼ ë§ˆì§€ë§‰ Playerì˜ ì •ë³´ë¥¼ ë‹¤ìŒê³¼ ê°™ì€ í˜•ì‹ìœ¼ë¡œ í™”ë©´ì— ì¶œë ¥í•˜ë¼.*/
 	{
-		std::cout << "[¹®Á¦ 1]" << std::endl;
+		std::cout << "[ë¬¸ì œ 1]" << std::endl;
 
 		for (Player& player : players) {
 			player.read(in);
 		}
 
-		std::cout << "Á¦ÀÏ ¸¶Áö¸· PlayerÀÇ Á¤º¸\n";
+		std::cout << "ì œì¼ ë§ˆì§€ë§‰ Playerì˜ ì •ë³´\n";
 		players.back().show();
 	}
 	
-	/*2. Á¡¼ö°¡ °¡Àå Å« Player¸¦ Ã£¾Æ È­¸é¿¡ Ãâ·ÂÇÏ¶ó.*/
+	/*2. ì ìˆ˜ê°€ ê°€ì¥ í° Playerë¥¼ ì°¾ì•„ í™”ë©´ì— ì¶œë ¥í•˜ë¼.*/
 	{
-		std::cout << "[¹®Á¦ 2]" << std::endl;
+		std::cout << "[ë¬¸ì œ 2]" << std::endl;
 
-		std::cout << "Á¡¼ö°¡ °¡Àå Å« Player¸¦ Ã£¾Æ È­¸é¿¡ Ãâ·Â\n";
+		std::cout << "ì ìˆ˜ê°€ ê°€ì¥ í° Playerë¥¼ ì°¾ì•„ í™”ë©´ì— ì¶œë ¥\n";
 		(*std::max_element(players.begin(), players.end(), [](const Player& p1, const Player& p2) {
 			return p1.getScore() < p2.getScore();
 		})).show();
 
-		/*PlayerÀÇ Æò±Õ Á¡¼ö¸¦ °è»êÇÏ¿© È­¸é¿¡ Ãâ·ÂÇÏ¶ó.*/
-		std::cout << "Æò±Õ Á¡¼ö: " << std::accumulate(players.begin(), players.end(), 0LL,
+		/*Playerì˜ í‰ê·  ì ìˆ˜ë¥¼ ê³„ì‚°í•˜ì—¬ í™”ë©´ì— ì¶œë ¥í•˜ë¼.*/
+		std::cout << "í‰ê·  ì ìˆ˜: " << std::accumulate(players.begin(), players.end(), 0LL,
 			[](long long sum, const Player& p) {
 			return sum + p.getScore();
 		}) / players.size() << std::endl;
 	}
 
-	/*3. id°¡ ¼­·Î °°Àº °´Ã¼¸¦ Ã£¾Æ "°°Àº¾ÆÀÌµğ.txt"¿¡ ±â·ÏÇÏ¶ó.
-		id°¡ °°Àº °´Ã¼´Â ¸ğµÎ ¸î °³ÀÎÁö È­¸é¿¡ Ãâ·ÂÇÏ¶ó.
-		ÆÄÀÏ¿¡´Â id°¡ °°Àº Player °´Ã¼ÀÇ ÀÌ¸§°ú ¾ÆÀÌµğ¸¦ ÇÑ ÁÙ ¾¿ ±â·ÏÇÑ´Ù.*/
-	std::cout << "\n[¹®Á¦ 3]" << std::endl;
+	/*3. idê°€ ì„œë¡œ ê°™ì€ ê°ì²´ë¥¼ ì°¾ì•„ "ê°™ì€ì•„ì´ë””.txt"ì— ê¸°ë¡í•˜ë¼.
+		idê°€ ê°™ì€ ê°ì²´ëŠ” ëª¨ë‘ ëª‡ ê°œì¸ì§€ í™”ë©´ì— ì¶œë ¥í•˜ë¼.
+		íŒŒì¼ì—ëŠ” idê°€ ê°™ì€ Player ê°ì²´ì˜ ì´ë¦„ê³¼ ì•„ì´ë””ë¥¼ í•œ ì¤„ ì”© ê¸°ë¡í•œë‹¤.*/
+	std::cout << "\n[ë¬¸ì œ 3]" << std::endl;
 
 	std::unordered_map<size_t, std::vector<const Player*>> idMap;
 
@@ -112,7 +112,7 @@ int main()
 		idMap[player.getId()].push_back(&player);
 	}
 
-	std::ofstream out{ "°°Àº¾ÆÀÌµğ.txt" };
+	std::ofstream out{ "ê°™ì€ì•„ì´ë””.txt" };
 	int count = 0;
 
 	for (const auto& [id, players] : idMap) {
@@ -123,33 +123,33 @@ int main()
 			}
 		}
 	}
-	std::cout << "id°¡ Áßº¹µÈ Player´Â ÃÑ " << count << "¸íÀÔ´Ï´Ù.\n" << std::endl;
+	std::cout << "idê°€ ì¤‘ë³µëœ PlayerëŠ” ì´ " << count << "ëª…ì…ë‹ˆë‹¤.\n" << std::endl;
 
-	/*4. PlayerÀÇ ¸â¹ö p°¡ °¡¸®Å°´Â ¸Ş¸ğ¸®¿¡´Â ÆÄÀÏ¿¡¼­ ÀĞÀº num°³ÀÇ char°¡
-		ÀúÀåµÇ¾î ÀÖ¾î¾ß ÇÑ´Ù
-		¸Ş¸ğ¸®¿¡ ÀúÀåµÈ char¸¦ ¿À¸§Â÷¼øÀ¸·Î Á¤·ÄÇÏ¶ó.
-		'a'°¡ 10±ÛÀÚ ÀÌ»óÀÎ PlayerÀÇ °³¼ö¸¦ È­¸é¿¡ Ãâ·ÂÇÏ¶ó.*/
+	/*4. Playerì˜ ë©¤ë²„ pê°€ ê°€ë¦¬í‚¤ëŠ” ë©”ëª¨ë¦¬ì—ëŠ” íŒŒì¼ì—ì„œ ì½ì€ numê°œì˜ charê°€
+		ì €ì¥ë˜ì–´ ìˆì–´ì•¼ í•œë‹¤
+		ë©”ëª¨ë¦¬ì— ì €ì¥ëœ charë¥¼ ì˜¤ë¦„ì°¨ìˆœìœ¼ë¡œ ì •ë ¬í•˜ë¼.
+		'a'ê°€ 10ê¸€ì ì´ìƒì¸ Playerì˜ ê°œìˆ˜ë¥¼ í™”ë©´ì— ì¶œë ¥í•˜ë¼.*/
 	{
-		std::cout << "[¹®Á¦ 4]" << std::endl;
+		std::cout << "[ë¬¸ì œ 4]" << std::endl;
 
 		int a10playercount{};
 
 		for (Player& p : players) {
 			std::sort(p.getP(), p.getP() + p.getNum());
 
-			// a °³¼ö ¼¼±â
+			// a ê°œìˆ˜ ì„¸ê¸°
 			int acount = std::count(p.getP(), p.getP() + p.getNum(), 'a');
 			if (acount >= 10) {
 				++a10playercount;
 			}
 		}
 
-		std::cout << "'a'°¡ 10°³ ÀÌ»óÀÎ player´Â " << a10playercount << "¸íÀÔ´Ï´Ù.\n" << std::endl;
+		std::cout << "'a'ê°€ 10ê°œ ì´ìƒì¸ playerëŠ” " << a10playercount << "ëª…ì…ë‹ˆë‹¤.\n" << std::endl;
 	}
 
 
-	// 5. [ LOOP ] id¸¦ ÀÔ·Â¹Ş¾Æ Á¸ÀçÇÏ´Â id¶ó¸é ´ÙÀ½ ³»¿ëÀ» ÇÑ ¹ø¿¡ È­¸é Ãâ·ÂÇÏ¶ó.
-	std::cout << "[¹®Á¦ 5]" << std::endl;
+	// 5. [ LOOP ] idë¥¼ ì…ë ¥ë°›ì•„ ì¡´ì¬í•˜ëŠ” idë¼ë©´ ë‹¤ìŒ ë‚´ìš©ì„ í•œ ë²ˆì— í™”ë©´ ì¶œë ¥í•˜ë¼.
+	std::cout << "[ë¬¸ì œ 5]" << std::endl;
 	for (size_t i = 0; i < players.size(); ++i) {
 		sortedById[i] = &players[i];
 		sortedByName[i] = &players[i];
@@ -169,16 +169,16 @@ int main()
 	});
 
 	while (true) {
-		std::cout << "È®ÀÎÇÒ id¸¦ ÀÔ·ÂÇÏ¼¼¿ä (Á¾·á´Â 0): ";
+		std::cout << "í™•ì¸í•  idë¥¼ ì…ë ¥í•˜ì„¸ìš” (ì¢…ë£ŒëŠ” 0): ";
 		size_t inputId;
 		std::cin >> inputId;
 
 		if (inputId == 0) break;
 
-		/*Player¸¦ id ±âÁØ ¿À¸§Â÷¼øÀ¸·Î Á¤·ÄÇÏ¿´À» ¶§
-		ÇØ´ç id Æ÷ÇÔ ¾Õ°ú µÚ PlayerÀÇ Á¤º¸¸¦ Ãâ·ÂÇÑ´Ù.
-		id°¡ °°Àº Player°¡ µÑ ÀÌ»óÀÌ¸é ÀÌµéÀÇ Á¤º¸¸¦ ¸ğµÎ Ãâ·ÂÇÏ¿©¾ß ÇÑ´Ù.*/
-		std::cout << "Player¸¦ id ±âÁØ ¿À¸§Â÷¼øÀ¸·Î Á¤·ÄÇÏ¿´À» ¶§\n";
+		/*Playerë¥¼ id ê¸°ì¤€ ì˜¤ë¦„ì°¨ìˆœìœ¼ë¡œ ì •ë ¬í•˜ì˜€ì„ ë•Œ
+		í•´ë‹¹ id í¬í•¨ ì•ê³¼ ë’¤ Playerì˜ ì •ë³´ë¥¼ ì¶œë ¥í•œë‹¤.
+		idê°€ ê°™ì€ Playerê°€ ë‘˜ ì´ìƒì´ë©´ ì´ë“¤ì˜ ì •ë³´ë¥¼ ëª¨ë‘ ì¶œë ¥í•˜ì—¬ì•¼ í•œë‹¤.*/
+		std::cout << "Playerë¥¼ id ê¸°ì¤€ ì˜¤ë¦„ì°¨ìˆœìœ¼ë¡œ ì •ë ¬í•˜ì˜€ì„ ë•Œ\n";
 
 		auto lower = std::lower_bound(sortedById.begin(), sortedById.end(), inputId,
 			[](const Player* p, size_t id) {
@@ -191,34 +191,34 @@ int main()
 		});
 
 		if (lower == upper) {
-			std::cout << "ÇØ´ç ID¸¦ °¡Áø Player°¡ ¾ø½À´Ï´Ù.\n";
+			std::cout << "í•´ë‹¹ IDë¥¼ ê°€ì§„ Playerê°€ ì—†ìŠµë‹ˆë‹¤.\n";
 			continue;
 		}
 
 		std::string Name = (*lower)->getName();
 		int Score = (*lower)->getScore();
 
-		std::cout << "\n[ID ±âÁØ Á¤·Ä ½Ã °°Àº ID Playerµé]\n";
+		std::cout << "\n[ID ê¸°ì¤€ ì •ë ¬ ì‹œ ê°™ì€ ID Playerë“¤]\n";
 		for (auto it = lower; it != upper; ++it) {
-			(*it)->show();  // °¢ Player °´Ã¼ÀÇ Á¤º¸¸¦ Ãâ·Â
+			(*it)->show();  // ê° Player ê°ì²´ì˜ ì •ë³´ë¥¼ ì¶œë ¥
 		}
 
-		// ¾Õ Player
+		// ì• Player
 		if (lower != sortedById.begin()) {
-			std::cout << "\n[¾Õ Player]\n";
-			(*(lower - 1))->show();  // lowerÀÇ ¹Ù·Î ¾Õ Player Á¤º¸ Ãâ·Â
+			std::cout << "\n[ì• Player]\n";
+			(*(lower - 1))->show();  // lowerì˜ ë°”ë¡œ ì• Player ì •ë³´ ì¶œë ¥
 		}
 
-		// µÚ Player
+		// ë’¤ Player
 		if (upper != sortedById.end()) {
-			std::cout << "\n[µÚ Player]\n";
-			(*upper)->show();  // upper°¡ °¡¸®Å°´Â Player Á¤º¸ Ãâ·Â
+			std::cout << "\n[ë’¤ Player]\n";
+			(*upper)->show();  // upperê°€ ê°€ë¦¬í‚¤ëŠ” Player ì •ë³´ ì¶œë ¥
 		}
 
-		/*Player¸¦ name ±âÁØ ¿À¸§Â÷¼øÀ¸·Î Á¤·ÄÇÏ¿´À» ¶§
-		ÇØ´ç name Æ÷ÇÔ ¾Õ°ú µÚ PlayerÀÇ Á¤º¸¸¦ Ãâ·ÂÇÑ´Ù.
-		°°Àº nameÀÌ ¿©·µÀÏ °æ¿ì ¹Ù·Î ¾ÕµÚ ÇÑ¸íÀÇ Player Á¤º¸¸¸ Ãâ·ÂÇÏ¸é µÈ´Ù.*/
-		std::cout << "Player¸¦ name ±âÁØ ¿À¸§Â÷¼øÀ¸·Î Á¤·ÄÇÏ¿´À» ¶§\n";
+		/*Playerë¥¼ name ê¸°ì¤€ ì˜¤ë¦„ì°¨ìˆœìœ¼ë¡œ ì •ë ¬í•˜ì˜€ì„ ë•Œ
+		í•´ë‹¹ name í¬í•¨ ì•ê³¼ ë’¤ Playerì˜ ì •ë³´ë¥¼ ì¶œë ¥í•œë‹¤.
+		ê°™ì€ nameì´ ì—¬ëŸ¿ì¼ ê²½ìš° ë°”ë¡œ ì•ë’¤ í•œëª…ì˜ Player ì •ë³´ë§Œ ì¶œë ¥í•˜ë©´ ëœë‹¤.*/
+		std::cout << "Playerë¥¼ name ê¸°ì¤€ ì˜¤ë¦„ì°¨ìˆœìœ¼ë¡œ ì •ë ¬í•˜ì˜€ì„ ë•Œ\n";
 
 		auto lowerName = std::lower_bound(sortedByName.begin(), sortedByName.end(), Name,
 			[](const Player* p, const std::string& name) {
@@ -231,61 +231,61 @@ int main()
 		});
 
 		if (lowerName == upperName) {
-			std::cout << "ÇØ´ç ÀÌ¸§À» °¡Áø Player°¡ ¾ø½À´Ï´Ù.\n";
+			std::cout << "í•´ë‹¹ ì´ë¦„ì„ ê°€ì§„ Playerê°€ ì—†ìŠµë‹ˆë‹¤.\n";
 		}
 		else {
-			std::cout << "\n[Name ±âÁØ Á¤·Ä ½Ã °°Àº Name Playerµé]\n";
+			std::cout << "\n[Name ê¸°ì¤€ ì •ë ¬ ì‹œ ê°™ì€ Name Playerë“¤]\n";
 			for (auto it = lowerName; it != upperName; ++it) {
-				(*it)->show();  // °¢ Player °´Ã¼ÀÇ Á¤º¸¸¦ Ãâ·Â
+				(*it)->show();  // ê° Player ê°ì²´ì˜ ì •ë³´ë¥¼ ì¶œë ¥
 			}
 
-			// ¾Õ Player
+			// ì• Player
 			if (lowerName != sortedByName.begin()) {
-				std::cout << "\n[¾Õ Player]\n";
-				(*(lowerName - 1))->show();  // lowerNameÀÇ ¹Ù·Î ¾Õ Player Á¤º¸ Ãâ·Â
+				std::cout << "\n[ì• Player]\n";
+				(*(lowerName - 1))->show();  // lowerNameì˜ ë°”ë¡œ ì• Player ì •ë³´ ì¶œë ¥
 			}
 
-			// µÚ Player
+			// ë’¤ Player
 			if (upperName != sortedByName.end()) {
-				std::cout << "\n[µÚ Player]\n";
-				(*upperName)->show();  // upperNameÀÌ °¡¸®Å°´Â Player Á¤º¸ Ãâ·Â
+				std::cout << "\n[ë’¤ Player]\n";
+				(*upperName)->show();  // upperNameì´ ê°€ë¦¬í‚¤ëŠ” Player ì •ë³´ ì¶œë ¥
 			}
 		}
 
-		/*Player¸¦ score ±âÁØ ¿À¸§Â÷¼øÀ¸·Î Á¤·ÄÇÏ¿´À» ¶§
-		ÇØ´ç score Æ÷ÇÔ ¾Õ°ú µÚ PlayerÀÇ Á¤º¸¸¦ Ãâ·ÂÇÑ´Ù.
-		°°Àº score°¡ ¿©·µÀÏ °æ¿ì ¹Ù·Î ¾ÕµÚ ÇÑ¸íÀÇ Player Á¤º¸¸¸ Ãâ·ÂÇÏ¸é µÈ´Ù.*/
-		std::cout << "Player¸¦ score ±âÁØ ¿À¸§Â÷¼øÀ¸·Î Á¤·ÄÇÏ¿´À» ¶§\n";
+		/*Playerë¥¼ score ê¸°ì¤€ ì˜¤ë¦„ì°¨ìˆœìœ¼ë¡œ ì •ë ¬í•˜ì˜€ì„ ë•Œ
+		í•´ë‹¹ score í¬í•¨ ì•ê³¼ ë’¤ Playerì˜ ì •ë³´ë¥¼ ì¶œë ¥í•œë‹¤.
+		ê°™ì€ scoreê°€ ì—¬ëŸ¿ì¼ ê²½ìš° ë°”ë¡œ ì•ë’¤ í•œëª…ì˜ Player ì •ë³´ë§Œ ì¶œë ¥í•˜ë©´ ëœë‹¤.*/
+		std::cout << "Playerë¥¼ score ê¸°ì¤€ ì˜¤ë¦„ì°¨ìˆœìœ¼ë¡œ ì •ë ¬í•˜ì˜€ì„ ë•Œ\n";
 
 		auto lowerScore = std::lower_bound(sortedByScore.begin(), sortedByScore.end(), Score,
 			[](const Player* p, int score) {
-			return p->getScore() < score;  // Á¡¼ö ±âÁØÀ¸·Î ºñ±³
+			return p->getScore() < score;  // ì ìˆ˜ ê¸°ì¤€ìœ¼ë¡œ ë¹„êµ
 		});
 
 		auto upperScore = std::upper_bound(sortedByScore.begin(), sortedByScore.end(), Score,
 			[](int score, const Player* p) {
-			return score < p->getScore();  // Á¡¼ö ±âÁØÀ¸·Î ºñ±³
+			return score < p->getScore();  // ì ìˆ˜ ê¸°ì¤€ìœ¼ë¡œ ë¹„êµ
 		});
 
 		if (lowerScore == upperScore) {
-			std::cout << "ÇØ´ç Á¡¼ö¸¦ °¡Áø Player°¡ ¾ø½À´Ï´Ù.\n";
+			std::cout << "í•´ë‹¹ ì ìˆ˜ë¥¼ ê°€ì§„ Playerê°€ ì—†ìŠµë‹ˆë‹¤.\n";
 		}
 		else {
-			std::cout << "\n[Score ±âÁØ Á¤·Ä ½Ã °°Àº Score Playerµé]\n";
+			std::cout << "\n[Score ê¸°ì¤€ ì •ë ¬ ì‹œ ê°™ì€ Score Playerë“¤]\n";
 			for (auto it = lowerScore; it != upperScore; ++it) {
-				(*it)->show();  // °¢ Player °´Ã¼ÀÇ Á¤º¸¸¦ Ãâ·Â
+				(*it)->show();  // ê° Player ê°ì²´ì˜ ì •ë³´ë¥¼ ì¶œë ¥
 			}
 
-			// ¾Õ Player
+			// ì• Player
 			if (lowerScore != sortedByScore.begin()) {
-				std::cout << "\n[¾Õ Player]\n";
-				(*(lowerScore - 1))->show();  // lowerScoreÀÇ ¹Ù·Î ¾Õ Player Á¤º¸ Ãâ·Â
+				std::cout << "\n[ì• Player]\n";
+				(*(lowerScore - 1))->show();  // lowerScoreì˜ ë°”ë¡œ ì• Player ì •ë³´ ì¶œë ¥
 			}
 
-			// µÚ Player
+			// ë’¤ Player
 			if (upperScore != sortedByScore.end()) {
-				std::cout << "\n[µÚ Player]\n";
-				(*upperScore)->show();  // upperScore°¡ °¡¸®Å°´Â Player Á¤º¸ Ãâ·Â
+				std::cout << "\n[ë’¤ Player]\n";
+				(*upperScore)->show();  // upperScoreê°€ ê°€ë¦¬í‚¤ëŠ” Player ì •ë³´ ì¶œë ¥
 			}
 		}
 	}
